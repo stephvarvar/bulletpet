@@ -1,0 +1,101 @@
+
+<!--Topbar-Container-->
+<div class="fixed sticky z-index-top-2 top-0 h-10 max-h-10 border-b border-border-white dark-texture shadow-sm">
+    <div class="flex justify-between py-2 mx-auto">
+<!--Topbar-Icons-Left-->
+        <ul class="inline-flex">
+            <li *ngIf="!(auth.isAuthenticated$ | async); else authLinks" class="border-r border-border-white px-2 white">
+                <a href="#" (click)="openModal($event)">Login / Register</a>
+            </li>
+            <ng-template #authLinks>
+                <li class="border-r border-border-white px-2 white cursor-pointer" routerLink="account" routerLinkActive="text-secondary" [routerLinkActiveOptions]="{ exact: true }">
+                    Admin
+                </li>
+                <li class="border-r border-border-white px-2 white cursor-pointer" routerLink="manage" routerLinkActive="text-secondary" [routerLinkActiveOptions]="{ exact: true }">
+                    Manage
+                </li>
+                <li class="border-r border-border-white px-2 white cursor-pointer"  routerLink="upload" routerLinkActive="text-secondary" [routerLinkActiveOptions]="{ exact: true }">
+                    Upload
+                </li>  
+                <li class="border-r border-border-white px-2 white cursor-pointer" (click)="auth.logout($event)">
+                    Logout
+                </li>
+            </ng-template>
+        </ul>
+<!--Topbar-Icons-Right-->
+        <div>
+            <ul class="inline-flex" >
+                <li class="border-l border-border-white px-2 white cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6"  routerLink="cart">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+                      </svg> 
+                </li>
+
+                <li class="border-l border-border-white px-2 text-yellow-500 cursor-pointer">
+                    {{totalItem}}
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+
+
+<!--Header-Middle-Bulk-->
+    <div class="py-14 border-b border-border-white header-bg">
+        <div class="flex flex-wrap justify-evenly mx-auto w-full">
+            <a class="text-4xl font-bold uppercase black" href="index.html"  routerLink="products">Bullet<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 flex inline-flex align-baseline">
+                <path fill-rule="evenodd" d="M14.615 1.595a.75.75 0 01.359.852L12.982 9.75h7.268a.75.75 0 01.548 1.262l-10.5 11.25a.75.75 0 01-1.272-.71l1.992-7.302H3.75a.75.75 0 01-.548-1.262l10.5-11.25a.75.75 0 01.913-.143z" clip-rule="evenodd" />
+              </svg>Pet</a>
+<!--Search-Bar-->
+            <div class="sm:flex-wrap pt-1 w-screen px-6 md:px-0 max-w-prose md:max-w-xs lg:max-w-lg text-black">
+                <form role="search" class="flex flex-row content-justify-evenly border border-border-white rounded-md dark-texture p-1">
+                    <button class="p-1 white" type="submit">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75l-2.489-2.489m0 0a3.375 3.375 0 10-4.773-4.773 3.375 3.375 0 004.774 4.774zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                          </svg>
+                    </button>
+                    <input class="flex flex-row align-evenly align-super whiteBG w-full rounded-md placeholder-black pl-3" type="search" placeholder=" Search products…">
+                </form>
+            </div>
+<!--Site-Tagline-->
+            <div class="flex h-10 md:flex hidden">
+                <p class="pt-2 font-semibold black">
+                    <a href="">Bullet Fast Pet Store.</a>
+                    </p>
+            </div>
+<!--Shopping-Cart-->
+
+<!--Offset-Sale-Buttons-->
+            <ul class="fixed flex flex-row -top-6 right-10 hidden">
+            <li>
+                <a href="#">
+                    <button class="rounded-b-md bg-accent h-16 w-32 mr-4 w-20 pt-5 hover:translate-y-6">Clearance</button>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <button class="rounded-b-md bg-accent h-16 w-32 mr-4 w-20 pt-5 hover:translate-y-6">Sale!</button>
+                </a>
+            </li>
+            </ul>
+        </div>
+        </div>
+<!--Nav-Bar-->
+<div class="sticky w-full top-10 z-index-top-2 h-10 max-h-10 border-b border-border-white header-bg">            
+    <div class="container p-2">
+        <ul class="flex">
+            <li class="text-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
+                    <path fill-rule="evenodd" d="M5.25 2.25a3 3 0 00-3 3v4.318a3 3 0 00.879 2.121l9.58 9.581c.92.92 2.39 1.186 3.548.428a18.849 18.849 0 005.441-5.44c.758-1.16.492-2.629-.428-3.548l-9.58-9.581a3 3 0 00-2.122-.879H5.25zM6.375 7.5a1.125 1.125 0 100-2.25 1.125 1.125 0 000 2.25z" clip-rule="evenodd" />
+                </svg>
+            </li>
+            <li>
+                <a class="px-2 font-semibold text-primary" href="#">Sale!</a>
+            </li>
+        </ul>
+    </div>
+    <app-nav></app-nav>
+</div>
+

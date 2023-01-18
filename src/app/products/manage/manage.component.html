@@ -1,0 +1,58 @@
+ <!-- Top Bar -->
+ <div class="container mx-auto my-8 bg-secondary p-6 z-99">
+  <div class="rounded relative flex justify-between">
+    <a 
+      class="bg-accent3 hover:opacity-50 text-white py-4 px-10 text-lg rounded-lg shadow-xl"
+      routerLink="/upload"  >
+    Upload Products</a>
+    
+    <!-- Sort Videos -->
+    <select 
+      (change)="sort($event)"
+      class="bg-accent3 hover:opacity-50 text-white py-4 px-10 text-lg rounded-lg outline-none appearance-none shadow-xl">
+      <option value="1" [selected]="videoOrder==='1'">Recent Uploads</option>
+      <option value="2" [selected]="videoOrder==='2'">Oldest Uploads</option>
+    </select>
+  </div>
+</div>
+
+<!-- User's Video Section -->
+<div class="container mx-auto my-8">
+  <!-- Video List -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 shadow-xl">
+    <div *ngFor="let product of products" class="mt-6 rounded-t-sm shadow-xl flex flex-col justify-start">
+      
+      <h1 class="font-semibold uppercase text-white p-4 text-center">{{ product.title }}</h1>
+    
+      <!-- Image -->
+      <a href="#">
+        <img src="{{product.url}}" alt="" class="mx-auto inset-1 w-auto h-auto w-56" />
+      </a>
+
+      <!-- Body -->
+      <div class="p-6 text-2xl text-primary"> 
+        {{ product.price | currency}}
+      </div>
+      <div class="p-6 text-md text-white"> 
+        {{ product.description }}
+      </div>
+
+      <!-- Actions -->
+      <div class="flex text-center text-2xl bg-accent3 p-2 mt-auto">
+        <a (click)="openModal($event, product)" href="#"
+          class="flex-1 p-2 border-right border-r-2 border-gray-700 transition hover:text-white">
+          <span class="material-icons text-base">Edit</span>
+        </a>
+        <a href="#" 
+          (click)="deleteProd($event, product)"
+          class="flex-1 p-2 rounded-br-2xl transition hover:text-white">
+          <span class="material-icons text-base">Delete</span>
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<app-edit [activeProd]="activeProd" (update)="update($event)"></app-edit>

@@ -1,1 +1,183 @@
 /* You can add global styles to this file, and also import other style files */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+    background-position: top;
+    background:
+    url(/assets/texture.png);
+    background-attachment: fixed;
+}
+::placeholder {
+    color:rgb(8, 8, 8);
+    opacity: 1;
+}
+::-ms-input-placeholder {
+    color:rgb(8, 8, 8);
+    opacity: 1;
+}
+:-ms-input-placeholder {
+    color:rgb(8, 8, 8);
+    opacity: 1;
+}
+.white {
+    color: #ececec;
+}
+.black {
+    color:rgb(8, 8, 8);
+}
+.whiteBG {
+    background-color: #ececec9c;
+}
+.main-color {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2),  rgba(0, 0, 0, 0.6));
+}
+.primary-blue {
+    color: rgb(35, 64, 88);
+}
+.primary-tan {
+    background-color: rgb(71, 65, 65, 0.6);
+}
+.bg-accent {
+    background-color: rgb(133, 65, 88);
+}
+.bg-accent2 {
+    background-color: rgba(198, 202, 202, 0.925);
+}
+.bg-accent3 {
+    background-color: rgb(72, 143, 143);
+}
+.text-primary {
+    color: rgb(72, 143, 143);
+}
+.text-secondary {
+    color: rgb(133, 65, 88);
+}
+.text-accent {
+    color: rgb(35, 64, 88);
+}
+.text-accented {
+    color: rgb(138, 163, 177);
+}
+.text-accent2 {
+    color: rgb(71, 65, 65);
+}
+.dark-texture {
+    background-position: top;
+    background:
+    url(/assets/texture.png);
+    background-attachment: fixed;
+}
+.img-overlay {
+    background:linear-gradient(180deg, rgb(72, 143, 143, 0.7), rgb(72, 143, 143, 0.5), rgb(72, 143, 143, 0.2));
+    z-index: 7;
+}
+.body-gradient {
+    background:
+    linear-gradient(45deg, rgb(72, 143, 143, 0.7), rgb(72, 143, 143, 0.5), rgb(72, 143, 143, 0.2));
+}
+.header-bg {
+    background-position: top;
+    background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1),  rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)),
+    url(/assets/texture.png);
+    background-attachment: fixed;
+}
+.white-gradient {
+    background: linear-gradient(145deg, rgba(246, 247, 244, 0.7),  rgba(246, 247, 244, 0.9), rgba(246, 247, 244, 0.7) );
+}
+.carousel {
+    background: linear-gradient(150deg, rgba(0, 0, 0, 0.7),  rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7) ),
+     url(/assets/splash_img.png);
+     background-position: center;
+     background-size: 100%;
+     background-repeat: no-repeat;
+     height:26vw;
+     max-height: 36vw;
+}
+.splash {
+    background: url(/assets/splash_img.png);
+     background-position: center;
+     background-size: 100%;
+     background-repeat: no-repeat;
+     height:26vw;
+     max-height: 36vw;
+}
+
+.bg-gradient-second {
+    background: linear-gradient(45deg, rgb(72, 143, 143, 0.4), rgb(72, 143, 143, 0.3), rgb(72, 143, 143, 0.2));
+}
+.dog {
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.7),  rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7) ),
+    url(/assets/dog_link.jpg);
+    background-position:center;
+    background-size: cover;
+
+}
+.cat {
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.7),  rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7) ),
+    url(/assets/cat_link.jpg);
+    background-position:center;
+    background-size: cover;
+
+}
+.bird {
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.7),  rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7) ),
+    url(/assets/bird_link.jpg);
+    background-position:center;
+    background-size: cover;
+
+}
+.reptile {
+    background: linear-gradient(45deg, rgba(0, 0, 0, 0.7),  rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.7) ),
+    url(/assets/reptile_link.jpg);
+    background-position:center;
+    background-size: cover;
+
+}
+
+img:hover {
+    box-shadow: 0px 0px 0px 4px rgba(70, 70, 70, 0.589);
+    transform:scale(1.05);
+  }
+  .bg-gradient {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.2),  rgba(0, 0, 0, 0.6));
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+  }
+  @keyframes gradient {
+    0% {
+      background-position: 100% 100%;
+    }
+    50% {
+      background-position: 0% 0%;
+    }
+    100% {
+      background-position: 100% 100%;
+    }
+  }
+
+.z-index-top {
+    z-index: 9999;
+}
+.z-index-top-2 {
+    z-index: 8888;
+}
+.z-index-top-3 {
+    z-index: 7777;
+}
+.nav-bg {
+    background-position: top;
+    background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.1),  rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1)),
+    url(/assets/texture.png);
+    background-attachment: fixed;
+}
+
+.nav-logo {
+    color: rgb(22, 22, 22);
+}
+
