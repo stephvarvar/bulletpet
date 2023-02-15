@@ -49,6 +49,7 @@ export class ProductService {
 
       map(snapshot => (snapshot as QuerySnapshot<IProduct>).docs)
     )    
+    console.log(this.getUserProducts)
   }
 
   updateProduct(id: string, title: string, description: string, price: string){

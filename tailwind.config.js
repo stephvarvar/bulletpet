@@ -1,7 +1,7 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: ['./src/**/*.{html,ts}'],
-  safelist: ['bg-blue-400', 'bg-green-400', 'bg-red-400'],
+  safelist: ['bg-blue-400', 'bg-green-400', 'bg-red-400', "transition-all"],
   theme: {
     extend: {
       boxShadow: {
@@ -19,6 +19,10 @@ module.exports = {
       },
       maxWidth: {
         'ch': '30ch',
+      },
+      transitionProperty: {
+        'transition-all': 'transform 1s ease-out',
+        'spacing': 'margin, padding',
       }
     }
   },

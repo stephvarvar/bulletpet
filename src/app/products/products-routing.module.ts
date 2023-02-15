@@ -8,9 +8,9 @@ import { AngularFireAuthGuard, redirectUnauthorizedTo } from '@angular/fire/comp
 const redirectUnauthorizedToHome = () => redirectUnauthorizedTo('home')
 
 const routes: Routes = [
-  {path:'manage', component: ManageComponent, data: { authOnly: true }},
+  {path:'manage/:id', component: ManageComponent, data: { authOnly: true }},
   {path:'upload', component: UploadComponent, data: { authOnly: true }},
-  {path:'products/:id', component: ProductsComponent, data: { authOnly: true }}
+  {path:'products/:id', data: { authOnly: true, authGuardPipe: redirectUnauthorizedToHome }, component: ProductsComponent}
 ];
 
 @NgModule({

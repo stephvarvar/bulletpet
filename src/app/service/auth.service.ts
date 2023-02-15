@@ -13,13 +13,9 @@ import { ActivatedRoute, NavigationEnd } from '@angular/router';
 })
 export class AuthService {
 
-  private usersCollection: AngularFirestoreCollection<IUser>
-  public isAuthenticated$: Observable<boolean>
-  public isAuthenticatedWithDelay$: Observable<boolean>
-  private redirect = false
-
   constructor(
     private auth: AngularFireAuth,
+    private login: AngularFireAuth,
     private db: AngularFirestore,
     private router: Router,
     private route: ActivatedRoute
@@ -40,16 +36,21 @@ export class AuthService {
     })
    }
 
+
+  private usersCollection: AngularFirestoreCollection<IUser>
+  public isAuthenticated$: Observable<boolean>
+  public isAuthenticatedWithDelay$: Observable<boolean>
+  private redirect = false
+
+
   public async createUser(userData: IUser) {
 
     if(!userData.password) {
       throw new Error("Password not provided!")
     }
-
     const userCred = await this.auth.createUserWithEmailAndPassword(
       userData.email as string, userData.password as string
     )
-
     if(!userCred.user) {
       throw new Error("User can't be found.")
     }
@@ -59,8 +60,6 @@ export class AuthService {
         age: userData.age,
         phoneNumber: userData.phoneNumber
       })
-
-
       await userCred.user.updateProfile({
         displayName: userData.name
       })

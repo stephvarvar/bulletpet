@@ -12,6 +12,10 @@ export class NavService {
     return this.visible
   }
 
+  isNavClosed(){
+    return !this.visible
+  }
+
   toggleNav() {
     this.visible = !this.visible
   }

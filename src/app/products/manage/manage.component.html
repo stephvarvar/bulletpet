@@ -1,46 +1,56 @@
  <!-- Top Bar -->
  <div class="container mx-auto my-8 bg-secondary p-6 z-99">
-  <div class="rounded relative flex justify-between">
+  <div class="flex flex-wrap gap-4 relative justify-center">
     <a 
-      class="bg-accent3 hover:opacity-50 text-white py-4 px-10 text-lg rounded-lg shadow-xl"
+      class="flex flex-row items-center bg-black py-2 hover:shadow-inset hover:opacity-70 text-white px-10 text-lg rounded-3xl align-super shadow-lg"
       routerLink="/upload"  >
-    Upload Products</a>
+      Upload Products<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-arrow-right ml-4" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M1 8a.5.5 0 0 1 .5-.5h11.793l-3.147-3.146a.5.5 0 0 1 .708-.708l4 4a.5.5 0 0 1 0 .708l-4 4a.5.5 0 0 1-.708-.708L13.293 8.5H1.5A.5.5 0 0 1 1 8z"/>
+      </svg></a>
     
     <!-- Sort Videos -->
-    <select 
-      (change)="sort($event)"
-      class="bg-accent3 hover:opacity-50 text-white py-4 px-10 text-lg rounded-lg outline-none appearance-none shadow-xl">
-      <option value="1" [selected]="videoOrder==='1'">Recent Uploads</option>
-      <option value="2" [selected]="videoOrder==='2'">Oldest Uploads</option>
-    </select>
+
+        <form role="search" class="flex flex-row content-justify-evenly border border-border-white rounded-md bg-black p-2 w-screen max-w-prose shadow-lg">
+            <button class="p-1 white" type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 15.75l-2.489-2.489m0 0a3.375 3.375 0 10-4.773-4.773 3.375 3.375 0 004.774 4.774zM21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+            </button>
+            <input class="flex flex-row align-evenly align-super whiteBG w-full rounded-md placeholder-black pl-3" type="search" placeholder=" Search products…">
+        </form>
   </div>
 </div>
 
 <!-- User's Video Section -->
-<div class="container mx-auto my-8">
+<div class="container mx-auto my-8 max-w-5xl">
   <!-- Video List -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 shadow-xl">
-    <div *ngFor="let product of products" class="mt-6 rounded-t-sm shadow-xl flex flex-col justify-start">
+  <div class="grid grid-cols-1 m-8 sm:grid-cols-2 md:grid-cols-3 lg:m-0 lg:grid-cols-4  gap-4">
+    <div *ngFor="let product of products" class="mt-6 rounded-t-sm header-bg shadow-lg flex flex-col justify-start">
       
       <h1 class="font-semibold uppercase text-white p-4 text-center">{{ product.title }}</h1>
-    
-      <!-- Image -->
-      <a href="#">
-        <img src="{{product.url}}" alt="" class="mx-auto inset-1 w-auto h-auto w-56" />
-      </a>
 
-      <!-- Body -->
-      <div class="p-6 text-2xl text-primary"> 
+      <div class="p-6 text-2xl text-center text-green-500"> 
         {{ product.price | currency}}
       </div>
-      <div class="p-6 text-md text-white"> 
+
+        <div class="h-48 w-auto overflow-hidden bg-white">
+          <a href="#">
+            <img src="{{product.url}}" alt="" class="mx-auto max-w-none h-48" />
+          </a>
+        </div>
+
+      <!-- Image -->
+
+      <!-- Body -->
+
+      <div class="p-6 text-lg text-white text-center"> 
         {{ product.description }}
       </div>
 
       <!-- Actions -->
-      <div class="flex text-center text-2xl bg-accent3 p-2 mt-auto">
+      <div class="flex text-center text-2xl bg-green-900 p-2 mt-auto">
         <a (click)="openModal($event, product)" href="#"
-          class="flex-1 p-2 border-right border-r-2 border-gray-700 transition hover:text-white">
+          class="flex-1 p-2 border-right border-r border-white transition hover:text-white">
           <span class="material-icons text-base">Edit</span>
         </a>
         <a href="#" 

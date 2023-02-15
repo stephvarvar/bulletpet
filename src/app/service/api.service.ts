@@ -10,7 +10,7 @@ export class ApiService {
   constructor(private http : HttpClient) { }
 
   getProduct(){
-    return this.http.get<any>("https://fakestoreapi.com/products")
+    return this.http.get<any>("bullet-pet.appspot.com/products")
     .pipe(map((res:any)=>{
       return res;
     }))

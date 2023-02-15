@@ -124,7 +124,7 @@ export class UploadComponent implements OnDestroy {
 
           setTimeout(() => {
               this.router.navigate([
-                'products', prodDocRef.id
+                'manage', prodDocRef.id
               ])
           }, 1000)
         },

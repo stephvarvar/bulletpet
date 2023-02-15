@@ -1,54 +1,54 @@
 <!--Nav-Bar-Toggle-->
 
-<button class="absolute border-none p-1 right-2 top-1 rounded-full w-8 h-8 dark-texture shadow-sm text-white" (click)="openNav($event)">
+<button class="absolute border-none p-1 right-2 top-1 rounded-full w-8 h-8 dark-texture shadow-sm text-green-500" (click)="openNav()">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="">
         <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
     </svg>
 </button>
 <!--Nav-Bar-Items-->
-<div class="fixed sticky z-index-top-2 w-full p-12 border-b border-black nav-bg bg-gradient" [ngClass]="{ hidden: !nav.isNavOpen() }" (click)="closeNav($event)">
+<div class="nav fixed sticky top-0 z-index-top-2 w-full p-12 border-b border-black nav-bg header-bg shadow-shadow-3xl" [ngClass]="{hidden: !nav.isNavOpen()}"  (click)="closeNav()">
     <h1 class="text-center font-bold text-2xl uppercase black pb-3">
-        <a routerLink="home" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Bullet Pet Supply</a>
+        <a routerLink="home" routerLinkActive="text-green-900 bg-black p-4" [routerLinkActiveOptions]="{ exact: true }">Bullet Pet</a>
     </h1>
     
-    <div class="lg:flex md:flex sm:flex text-center justify-evenly p-4">
+    <div class="lg:flex md:flex sm:flex text-center justify-evenly p-4 mt-4">
         <ul class="w-auto leading-10">
-                <h5 class="font-semibold pb-1 uppercase white">Account</h5>
+                <h5 class="font-semibold pb-1 uppercase black">Account</h5>
 
             <li>
-                <a class="black" routerLink="cart" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Shopping Cart</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="cart" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Shopping Cart</a>
             </li>
             <li>
-                <a class="black" routerLink="/manage" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }" [queryParams]="{ sort: '1' }">Manage</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="/manage" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }" [queryParams]="{ sort: '1' }">Manage</a>
             </li>
             <li>
-                <a class="black" routerLink="/upload" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Upload</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="/upload" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Upload</a>
             </li>
         </ul>
 
         <ul class="w-auto leading-10">
-                <h5 class="font-semibold pb-1 uppercase white">Pets</h5>
+                <h5 class="font-semibold pb-1 uppercase black">Pets</h5>
             <li>
-                <a class="black" routerLink="kennels" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Canine</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="kennels" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Canine</a>
             </li>
             <li>
-                <a class="black" routerLink="feed" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Feline</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="feed" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Feline</a>
             </li>
             <li>
-                <a class="black" routerLink="supplies" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Exotic Pets</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="supplies" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Exotic Pets</a>
             </li>
         </ul>
 
         <ul class="w-auto leading-10">
-                <h5 class="font-semibold pb-1 uppercase white">Sale Items</h5>
+                <h5 class="font-semibold pb-1 uppercase black">Sale Items</h5>
             <li>
-                <a class="black" routerLink="dog" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Clearance</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="dog" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Clearance</a>
             </li>
             <li>
-                <a class="black" routerLink="cat" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Sale Items</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="cat" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Sale Items</a>
             </li>
             <li>
-                <a class="black" routerLink="animals" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">All</a>
+                <a class="text-green-100 hover:text-green-500" routerLink="animals" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">All</a>
             </li>
         </ul>
     </div>

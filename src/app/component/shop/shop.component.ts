@@ -14,14 +14,9 @@ export class ShopComponent implements OnInit {
 
   ngOnInit(): void {
 
-    this.apiu.getProduct()
-    .subscribe(res=>{
-      this.productList = res;
 
-      this.productList.forEach((a: any) => {
-        Object.assign(a,{quantity:1, total:a.price})
-      })
-    })
+this.addtocart
+
   }
   addtocart(item: any){
     this.cartService.addtoCart(item);
