@@ -10,6 +10,9 @@ export class CartComponent implements OnInit {
 
   public products : any = [];
   public grandTotal !: number;
+  public quantity = 0
+
+  
   constructor(private cartService : CartService) { }
 
   ngOnInit(): void {
@@ -23,8 +26,14 @@ export class CartComponent implements OnInit {
     removeItem(item: any) {
       this.cartService.removeCartItem(item);
     }
-    emptycart() {
+
+    emptyCart() {
       this.cartService.removeAllCart();
     }
+
+    getTotal(){
+      this.cartService.getTotalPrice()
+    }
+
 
 }

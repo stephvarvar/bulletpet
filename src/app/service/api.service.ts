@@ -10,7 +10,7 @@ export class ApiService {
   constructor(private http : HttpClient) { }
 
   getProduct(){
-    return this.http.get<any>("bullet-pet.appspot.com/products")
+    return this.http.get<any>("https://firebasestorage.googleapis.com/v0/b/bullet-pet.appspot.com/o/products")
     .pipe(map((res:any)=>{
       return res;
     }))

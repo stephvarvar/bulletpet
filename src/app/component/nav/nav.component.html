@@ -1,56 +1,17 @@
 <!--Nav-Bar-Toggle-->
 
-<button class="absolute border-none p-1 right-2 top-1 rounded-full w-8 h-8 dark-texture shadow-sm text-green-500" (click)="openNav()">
+<button class="absolute border-none p-1 right-2 top-1 rounded-full w-8 h-8 dark-texture text-black hover:text-teal-500" (click)="openNav()">
     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="">
         <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 5.25h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5m-16.5 4.5h16.5" />
     </svg>
 </button>
+
 <!--Nav-Bar-Items-->
-<div class="nav fixed sticky top-0 z-index-top-2 w-full p-12 border-b border-black nav-bg header-bg shadow-shadow-3xl" [ngClass]="{hidden: !nav.isNavOpen()}"  (click)="closeNav()">
-    <h1 class="text-center font-bold text-2xl uppercase black pb-3">
-        <a routerLink="home" routerLinkActive="text-green-900 bg-black p-4" [routerLinkActiveOptions]="{ exact: true }">Bullet Pet</a>
-    </h1>
-    
-    <div class="lg:flex md:flex sm:flex text-center justify-evenly p-4 mt-4">
-        <ul class="w-auto leading-10">
-                <h5 class="font-semibold pb-1 uppercase black">Account</h5>
-
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="cart" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Shopping Cart</a>
-            </li>
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="/manage" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }" [queryParams]="{ sort: '1' }">Manage</a>
-            </li>
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="/upload" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Upload</a>
-            </li>
-        </ul>
-
-        <ul class="w-auto leading-10">
-                <h5 class="font-semibold pb-1 uppercase black">Pets</h5>
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="kennels" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Canine</a>
-            </li>
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="feed" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Feline</a>
-            </li>
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="supplies" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Exotic Pets</a>
-            </li>
-        </ul>
-
-        <ul class="w-auto leading-10">
-                <h5 class="font-semibold pb-1 uppercase black">Sale Items</h5>
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="dog" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Clearance</a>
-            </li>
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="cat" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Sale Items</a>
-            </li>
-            <li>
-                <a class="text-green-100 hover:text-green-500" routerLink="animals" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">All</a>
-            </li>
-        </ul>
+<div class="nav sticky top-0 z-index-top-2 w-full p-2 bg-black bg-opacity-50" [ngClass]="{hidden: !nav.isNavOpen()}"  (click)="closeNav()">
+    <div class="flex flex-row justify-center gap-6 text-primary">
+            <a class="hover:text-teal-500" routerLink="Micro" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Micro Bully</a>
+            <a class="hover:text-teal-500" routerLink="Exotic" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Exotic Bully</a>
+            <a class="hover:text-teal-500" routerLink="Standard" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">Standard</a>
+            <a class="hover:text-teal-500" routerLink="XL" routerLinkActive="text-primary" [routerLinkActiveOptions]="{ exact: true }">XL Bully</a>
     </div>
-
-    </div>    
+</div>    

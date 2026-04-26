@@ -1,53 +1,35 @@
-.canine {
-    background-image: url("src/assets/canine_link.jpg");
+.micro {
+    background-image: url("src/assets/micro_link.jpeg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
 }
-.feline {
+.exotic {
     background-image: url("src/assets/feline_link.jpg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
 }
-.reptile {
-    background-image: url("src/assets/snake_link.jpg");
+.standard {
+    background-image: url("src/assets/standard_link.jpeg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
 }
-.amphibian {
-    background-image: url("src/assets/amphibian_link.jpg");
+.xlbully {
+    background-image: url("src/assets/xl_link.jpeg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;    
 }
-.bird {
-    background-image: url("src/assets/bird_link.jpg");
+.bulldog {
+    background-image: url("src/assets/bulldog_link.jpeg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
 }
-.mustelas {
-    background-image: url("src/assets/ferret_link.jpg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-.aquatic {
-    background-image: url("src/assets/aquatic_link.jpg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-.potbelly {
-    background-image: url("src/assets/potbelly_link.jpg");
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-}
-.guinea {
-    background-image: url("src/assets/guineapig_link.jpg");
+.frenchie {
+    background-image: url("src/assets/frenchie_link.jpeg");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;

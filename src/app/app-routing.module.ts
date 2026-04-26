@@ -10,12 +10,12 @@ import { AngularFireAuthGuard, redirectUnauthorizedTo } from '@angular/fire/comp
 const redirectUnauthorizedToHome = () => redirectUnauthorizedTo('home')
 
 const routes: Routes = [
-  {path:'', redirectTo:'/', pathMatch:'full'},
+  {path:'', redirectTo:'home', pathMatch:'full'},
   {path:'shop', component: ShopComponent},
   {path:'cart', component: CartComponent},
-  {path:'account', data: { authOnly: true, authGuardPipe: redirectUnauthorizedToHome }, component: AccountComponent, canActivate: [AngularFireAuthGuard]},
   {path:'home', component: HomeComponent},
   {path: '**', component: NotFoundComponent},
+  
   
 ];
 

@@ -57,8 +57,6 @@ export class AuthService {
       await this.usersCollection.doc(userCred.user.uid).set({
         name: userData.name,
         email: userData.email,
-        age: userData.age,
-        phoneNumber: userData.phoneNumber
       })
       await userCred.user.updateProfile({
         displayName: userData.name

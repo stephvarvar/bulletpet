@@ -6,11 +6,11 @@ import { BehaviorSubject } from 'rxjs';
 })
 export class CartService {
 
-  public cartItemList : any =[]
+  public cartItemList : any = []
   public productList = new BehaviorSubject<any>([]);
-
-
+  public products : any = []; 
   constructor() { }
+
   getProducts(){
     return this.productList.asObservable();
   }
@@ -21,10 +21,8 @@ export class CartService {
   }
 
   addtoCart(product: any){
-    this.cartItemList.push(product);
+    this.cartItemList.push(product); 
     this.productList.next(this.cartItemList);
-    this.getTotalPrice();
-    console.log(this.cartItemList)
   }
 
   getTotalPrice() : number {
@@ -34,10 +32,11 @@ export class CartService {
     })
     return grandTotal
   }
+  
 
   removeCartItem(product: any){
     this.cartItemList.map((a: any, index:any)=>{
-      if(product.id === a.id){
+      if(product.docID === a.docID){
         this.cartItemList.splice(index, 1);
       }
     })
@@ -48,5 +47,6 @@ export class CartService {
     this.cartItemList = [];
     this.productList.next(this.cartItemList);
   }
+
 
 }

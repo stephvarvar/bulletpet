@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { AngularFireAuth } from '@angular/fire/compat/auth'
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -13,7 +14,8 @@ export class LoginComponent implements OnInit {
   }
 
   constructor(
-    private auth: AngularFireAuth
+    private auth: AngularFireAuth,
+    private router: Router
     ) { }
 
   ngOnInit(): void {
@@ -41,7 +43,8 @@ export class LoginComponent implements OnInit {
 
       console.log(e)
       return
-    }
+    } 
+
       this.alertMsg = 'Success! Your account has been logged in.'
       this.alertColor = 'green'
   }

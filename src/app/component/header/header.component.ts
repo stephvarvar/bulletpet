@@ -2,7 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CartService } from 'src/app/service/cart.service';
 import { ModalService } from 'src/app/service/modal.service';
 import { AuthService } from 'src/app/service/auth.service';
-
+import { AdminService } from 'src/app/service/admin.service';
+import { AngularFireAuth } from '@angular/fire/compat/auth';
+import { AdminAuthService } from 'src/app/service/admin-auth.service';
 
 @Component({
   selector: 'app-header',
@@ -17,9 +19,11 @@ export class HeaderComponent implements OnInit {
     private cartService : CartService,
     public modal: ModalService,
     public auth: AuthService,
-
+    private login: AdminService,
+    private user: AdminAuthService,
+    public admin: AdminService
      ) {}
-      
+    
 
   ngOnInit(): void {
    this.cartService.getProducts()
@@ -34,6 +38,14 @@ export class HeaderComponent implements OnInit {
     this.modal.toggleModal('auth')
   }
 
+  openModalAdmin($event: Event){
+    $event.preventDefault()
 
+    this.modal.toggleModal('admin')
+  }
+
+  isAuthenticatedWithAdmin(){
+    this.admin.isAuthenticatedWithDelay$
+  }
 
 }

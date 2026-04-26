@@ -17,7 +17,8 @@ import { EventBlockerDirective } from './directives/event-blocker.directive';
     TabComponent,
     InputComponent,
     AlertComponent,
-    EventBlockerDirective
+    EventBlockerDirective,
+    
   ],
   imports: [
     CommonModule,

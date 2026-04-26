@@ -1,7 +1,6 @@
 import firebase from 'firebase/compat/app'
 
 export default interface IProduct {
-    prodID?: string;
     docID?: string;
     uid: string;
     displayName: string;
@@ -10,5 +9,6 @@ export default interface IProduct {
     url: string;
     description: string;
     price: string;
+    sku: string;
     timestamp: firebase.firestore.FieldValue;
 }

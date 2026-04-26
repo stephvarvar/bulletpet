@@ -1,45 +1,49 @@
-<div class="container-sm header-bg">
-<div class="flex flex-wrap items-stretch gap-2 justify-evenly z-50 ">
 
-    <ng-container *ngFor="let item of productList">
         
-        <div class="w-56 h-full">
-            <div class="border border-black my-4 whiteBG">
-                <div class="flex z-100 mx-auto items-stretch">
-                  <img src="{{item.image}}" alt="" class="mx-auto inset-1 w-auto h-auto w-56" loading="lazy" />
-                </div>
-                <form class="flex-auto p-6">
-                  <div class="">
-                    <h1 class="text-lg font-semibold text-black">
-                      <p class="max-w-ch">  {{item.title}} </p>
-                    </h1>
-                    <div class="text-lg font-semibold text-slate-500">
-                      ${{item.price}}
-                    </div>
-                    <div class="w-full flex-none text-sm font-medium text-slate-700 m-2">
-                        <p class="truncate">   {{item.description}}   </p>
-                   
-                    </div>
-                  </div>
-                  
-                  <div class="flex space-x-4 mb-6 text-sm font-medium">
-                    <div class="flex-auto flex space-x-4">
-                      <button class="h-10 px-6 font-semibold rounded-md border border-slate-200 text-slate-900" (click)=addtocart(item) type="button">
-                        Add to bag
-                      </button>
-                    </div>
-                    <button class="flex-none flex items-center justify-center w-9 h-9 rounded-md text-slate-300 border border-slate-200" type="button" aria-label="Like">
-                      <svg width="20" height="20" fill="currentColor" aria-hidden="true">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" />
-                      </svg>
-                    </button>
-                  </div>
-                </form>
-              </div>
-        
+<!-- User's Products Section -->
+<div class="container mx-auto my-4 max-w-5xl">
+
+  <!-- Products List -->
+  <div class="grid grid-cols-1 m-8 sm:grid-cols-2 md:grid-cols-3 lg:m-0 lg:grid-cols-4 gap-4">
+    <div *ngFor="let product of productService.pageProducts; let i = index"
+    class="mt-6 rounded-t-sm bg-neutral-400 shadow-lg flex flex-col justify-start">
+      
+      <h1 class="font-semibold uppercase p-2">{{ product.title }}</h1>
+
+      <div class="p-2"> 
+        {{ product.price | currency}}
+      </div>
+
+        <div class="h-48 w-auto overflow-hidden bg-white">
+          <a href="#">
+            <img src="{{product.url}}" alt="" class="mx-auto max-w-none h-48" />
+          </a>
         </div>
-           
-    </ng-container> 
-</div>
+
+      <!-- Image -->
+
+      <!-- Body -->
+
+      <div class="p-2"> 
+        {{ product.description }}
+      </div>
+      <div class="p-2"> 
+        SKU#: {{ product.sku }}
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-row gap-2 p-4">
+        <button (click)="addtocart(product)" href="#" class="flex-auto bg-neutral-500 border border-black rounded hover:bg-neutral-600 p-1">
+          <span class="material-icons text-base">Add to Cart</span>
+        </button>
+
+        <button (click)="addtocart(product)" href="#" class="flex-auto bg-neutral-500 border border-black rounded hover:bg-neutral-600 p-1">
+          <span class="material-icons text-base">Buy Now</span>
+        </button>
+
+      </div>
+
+  </div>
+
 
 </div>
